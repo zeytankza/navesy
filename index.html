@@ -3,99 +3,169 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Сварка Металл Кубань — Навесы, заборы, откатные ворота и металлоконструкции в Краснодаре</title>
-  <meta name="description" content="Изготовление и монтаж навесов для авто, заборов, откатных ворот, ферм и металлоконструкций под ключ в Краснодаре и крае. Собственный цех на ул. Кореновской, 8." />
+  <title>Сварка Металл Кубань — Навесы, ворота и металлоконструкции под ключ в Краснодаре</title>
+  <meta name="description" content="Проектирование, изготовление в собственном цеху на ул. Кореновской, 8 и монтаж навесов, заборов, откатных ворот и металлоконструкций в Краснодаре и крае." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    body { font-family: 'Onest', sans-serif; background-color: #0F172A; color: #F8FAFC; }
+    :root { color-scheme: dark; }
+    body {
+      font-family: 'Onest', sans-serif;
+      background-color: #0B0D10;
+      color: #F3F4F6;
+    }
     h1, h2, h3, .font-display { font-family: 'Unbounded', sans-serif; }
+    .bg-blueprint {
+      background-color: #0B0D10;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(22,26,34,0.92) 0%, rgba(16,19,25,0.96) 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .btn-amber {
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+      color: #0B0D10;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-amber:hover { transform: translateY(-1px); opacity: 0.95; }
     .scrollbar-none::-webkit-scrollbar { display: none; }
     .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+    .leaflet-control-attribution, .leaflet-attribution-flag { display: none !important; }
+    .leaflet-container { background: #0B0D10 !important; font-family: 'Onest', sans-serif !important; }
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip {
+      background: #141820 !important;
+      color: #F3F4F6 !important;
+      border: 1px solid rgba(245,158,11,0.35);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6) !important;
+    }
   </style>
 </head>
-<body class="bg-[#0F172A] text-[#F8FAFC] antialiased overflow-x-hidden">
+<body class="bg-[#0B0D10] text-[#F3F4F6] antialiased overflow-x-hidden">
 
   <!-- Шапка -->
-  <header class="sticky top-0 z-40 bg-[#0F172A]/95 backdrop-blur border-b border-slate-800 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
-      <a href="#" class="flex items-center gap-2 whitespace-nowrap min-w-0">
-        <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#F59E0B] text-[#0F172A] flex items-center justify-center shrink-0">
-          <i data-lucide="shield-check" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+  <header class="sticky top-0 z-40 bg-[#0B0D10]/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5 whitespace-nowrap min-w-0">
+        <span class="w-9 h-9 rounded-lg bg-[#F59E0B] text-[#0B0D10] flex items-center justify-center font-display font-extrabold text-xs shrink-0">
+          СМК
         </span>
-        <span class="font-display text-xs sm:text-base font-bold tracking-tight truncate">Сварка Металл Кубань</span>
+        <span class="min-w-0">
+          <span class="block font-display text-xs sm:text-sm font-bold tracking-tight text-white truncate">СВАРКА МЕТАЛЛ КУБАНЬ</span>
+          <span class="hidden sm:block text-[11px] text-zinc-400">Цех металлоконструкций • Краснодар</span>
+        </span>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-6 text-sm text-[#94A3B8]">
-        <a href="#services" class="hover:text-white transition whitespace-nowrap">Услуги</a>
+      <nav class="hidden lg:flex items-center gap-6 text-sm text-zinc-400">
+        <a href="#services" class="hover:text-white transition whitespace-nowrap">Направления</a>
         <a href="#calculator" class="hover:text-white transition whitespace-nowrap">Калькулятор</a>
-        <a href="#portfolio" class="hover:text-white transition whitespace-nowrap">Работы</a>
-        <a href="#stages" class="hover:text-white transition whitespace-nowrap">Этапы</a>
+        <a href="#portfolio" class="hover:text-white transition whitespace-nowrap">Объекты</a>
+        <a href="#engineering" class="hover:text-white transition whitespace-nowrap">Инженерия</a>
         <a href="#contacts" class="hover:text-white transition whitespace-nowrap">Контакты</a>
       </nav>
 
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <a href="tel:+79034534614" class="hidden md:inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[#F59E0B] transition whitespace-nowrap">
+        <a href="tel:+79034534614" class="hidden md:inline-flex items-center gap-2 text-sm font-semibold text-zinc-200 hover:text-[#F59E0B] transition whitespace-nowrap">
           <i data-lucide="phone" class="w-4 h-4 text-[#F59E0B]"></i>
           +7 (903) 453-46-14
         </a>
-        <a href="#calculator" class="px-3 sm:px-4 py-2 rounded-lg bg-[#F59E0B] hover:bg-amber-400 text-[#0F172A] text-xs sm:text-sm font-bold transition whitespace-nowrap">
-          <span class="sm:hidden">Расчёт</span>
-          <span class="hidden sm:inline">Рассчитать стоимость</span>
+        <a href="#calculator" class="btn-amber px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap">
+          <span class="sm:hidden">Смета</span>
+          <span class="hidden sm:inline">Рассчитать смету</span>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="relative overflow-hidden border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20 grid lg:grid-cols-12 gap-10 items-center">
+  <!-- Hero: 4U + Архитектурный стандарт -->
+  <section class="relative bg-blueprint border-b border-white/10 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-20 grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-7 space-y-6">
-        <a href="https://yandex.ru/maps/org/svarka_metall_kuban/184331368451/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#1E293B] border border-slate-700 text-xs text-[#F59E0B] font-semibold hover:border-[#F59E0B] transition">
-          <i data-lucide="star" class="w-3.5 h-3.5 fill-[#F59E0B]"></i>
-          Краснодар и ЮФО • Рейтинг 4.3 на Яндекс Картах
+        <a href="https://yandex.ru/maps/org/svarka_metall_kuban/184331368451/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#161A22] border border-amber-500/30 text-xs text-zinc-200 hover:border-amber-400 transition">
+          <i data-lucide="star" class="w-3.5 h-3.5 text-[#F59E0B] fill-[#F59E0B] shrink-0"></i>
+          <span>Собственный цех на ул. Кореновской, 8 • Рейтинг 4.3 на Яндекс Картах</span>
         </a>
-        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
-          Навесы, заборы и откатные ворота под ключ <span class="text-[#F59E0B]">от 5 дней по договору</span>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold leading-[1.12] tracking-tight text-white">
+          Навесы, ворота и металлоконструкции <span class="text-[#F59E0B]">под ключ от 5 дней</span>
         </h1>
-        <p class="text-base sm:text-lg text-[#94A3B8] max-w-2xl">
-          Собственный сварочный цех на ул. Кореновской, 8. Изготавливаем фермы, навесы, заборы, ворота, лестницы и металлоконструкции с толщиной металла от 2–3 мм. Бесплатный выезд замерщика по Краснодару.
+
+        <p class="text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed">
+          Варим и красим в собственном цеху, а не «на коленке» на вашем участке. Профильная труба <strong class="text-zinc-200 font-semibold">от 2–3 мм</strong>, зачистка швов с антикоррозийной грунт-эмалью 3 в 1, чистый монтаж за 1 день и официальная гарантия по договору.
         </p>
-        <div class="flex flex-wrap gap-4 pt-2">
-          <a href="#calculator" class="px-6 py-3.5 rounded-xl bg-[#F59E0B] hover:bg-amber-400 text-[#0F172A] font-bold text-sm sm:text-base inline-flex items-center gap-2 transition">
-            <i data-lucide="calculator" class="w-5 h-5"></i>
-            Перейти в калькулятор
+
+        <!-- 4 инженерные метрики -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+          <div class="glass-card rounded-xl p-3.5">
+            <div class="font-display text-lg sm:text-xl font-bold text-[#F59E0B]">2–3 мм</div>
+            <div class="text-xs font-semibold text-white mt-0.5">Стенка трубы</div>
+            <div class="text-[11px] text-zinc-400 mt-0.5">Без экономии на металле</div>
+          </div>
+          <div class="glass-card rounded-xl p-3.5">
+            <div class="font-display text-lg sm:text-xl font-bold text-[#F59E0B]">от 5 дней</div>
+            <div class="text-xs font-semibold text-white mt-0.5">Срок в цеху</div>
+            <div class="text-[11px] text-zinc-400 mt-0.5">Своё производство</div>
+          </div>
+          <div class="glass-card rounded-xl p-3.5">
+            <div class="font-display text-lg sm:text-xl font-bold text-[#F59E0B]">1 день</div>
+            <div class="text-xs font-semibold text-white mt-0.5">Монтаж</div>
+            <div class="text-[11px] text-zinc-400 mt-0.5">Готовые секции без грязи</div>
+          </div>
+          <div class="glass-card rounded-xl p-3.5">
+            <div class="font-display text-lg sm:text-xl font-bold text-[#F59E0B]">0 ₽</div>
+            <div class="text-xs font-semibold text-white mt-0.5">Выезд и замер</div>
+            <div class="text-[11px] text-zinc-400 mt-0.5">С образцами по городу</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3.5 pt-2">
+          <a href="#calculator" class="btn-amber px-6 py-4 rounded-xl font-bold text-sm sm:text-base inline-flex items-center gap-2.5">
+            <span>Рассчитать точную смету</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
-          <a href="#measure" class="px-6 py-3.5 rounded-xl bg-[#1E293B] hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm sm:text-base inline-flex items-center gap-2 transition">
-            <i data-lucide="ruler" class="w-5 h-5 text-[#F59E0B]"></i>
-            Заказать замер
+          <a href="#measure" class="px-6 py-4 rounded-xl bg-[#141820] hover:bg-[#1B202B] border border-white/15 text-white font-semibold text-sm sm:text-base inline-flex items-center gap-2.5 transition">
+            <i data-lucide="ruler" class="w-4 h-4 text-[#F59E0B]"></i>
+            <span>Вызвать замерщика бесплатно</span>
           </a>
         </div>
-        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-800 text-sm">
-          <div>
-            <div class="font-display text-xl sm:text-2xl font-bold text-[#F59E0B]">от 2 мм</div>
-            <div class="text-[#94A3B8] text-xs sm:text-sm">толщина стенки трубы</div>
-          </div>
-          <div>
-            <div class="font-display text-xl sm:text-2xl font-bold text-[#F59E0B]">1 день</div>
-            <div class="text-[#94A3B8] text-xs sm:text-sm">монтаж готовой конструкции</div>
-          </div>
-          <div>
-            <div class="font-display text-xl sm:text-2xl font-bold text-[#F59E0B]">0 ₽</div>
-            <div class="text-[#94A3B8] text-xs sm:text-sm">выезд и замер по городу</div>
-          </div>
-        </div>
+
+        <p class="text-xs text-zinc-400 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#F59E0B] shrink-0"></span>
+          <span>При расчёте на сайте — точная смета, подбор толщины металла и выезд замерщика по Краснодару бесплатно.</span>
+        </p>
       </div>
 
       <div class="lg:col-span-5">
-        <div class="rounded-2xl overflow-hidden border border-slate-800 bg-[#1E293B] shadow-2xl">
-          <img src="https://avatars.mds.yandex.net/get-altay/10238647/2a0000018fb29db569b67b030c6e7857edac/XXXL" alt="Работы компании Сварка Металл Кубань" class="w-full h-72 sm:h-96 object-cover" />
-          <div class="p-4 flex items-center justify-between text-xs text-[#94A3B8]">
-            <span>Реальные объекты компании в Краснодаре</span>
-            <span class="text-[#F59E0B] font-semibold">ул. Кореновская, 8</span>
+        <div class="glass-card rounded-2xl overflow-hidden shadow-2xl">
+          <div class="relative">
+            <img src="https://avatars.mds.yandex.net/get-altay/10238647/2a0000018fb29db569b67b030c6e7857edac/XXXL" alt="Готовый объект компании Сварка Металл Кубань в Краснодаре" class="w-full h-72 sm:h-[400px] object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0B0D10] via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-[#F59E0B] font-semibold">Сданный объект • Краснодар</div>
+                <div class="text-sm sm:text-base font-bold text-white">Цеховая сборка и монтаж под ключ</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-[#0B0D10]/85 border border-white/10 text-xs text-zinc-300 whitespace-nowrap">Кореновская, 8</span>
+            </div>
+          </div>
+          <div class="p-4 grid grid-cols-2 gap-3 border-t border-white/10 text-xs">
+            <div class="flex items-center gap-2 text-zinc-300">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-[#F59E0B] shrink-0"></i>
+              <span>Фермы от 1 200 ₽ / м</span>
+            </div>
+            <div class="flex items-center gap-2 text-zinc-300">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-[#F59E0B] shrink-0"></i>
+              <span>Ворота от 45 000 ₽</span>
+            </div>
           </div>
         </div>
       </div>
@@ -103,54 +173,82 @@
   </section>
 
   <!-- 4 направления (Услуги) -->
-  <section id="services" class="py-16 border-b border-slate-800">
+  <section id="services" class="py-16 sm:py-20 border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="max-w-2xl mb-10">
-        <h2 class="text-2xl sm:text-3xl font-bold mb-3">4 основных направления</h2>
-        <p class="text-[#94A3B8]">Цеховое изготовление металлоконструкций и монтаж под ключ для частных домов, дач и бизнеса.</p>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div class="max-w-2xl">
+          <div class="text-xs uppercase tracking-widest text-[#F59E0B] font-semibold mb-2">Производство под ключ</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">4 основных направления цеха</h2>
+        </div>
+        <p class="text-sm text-zinc-400 max-w-md">Работаем с частными домами, коммерческими объектами и складами в Краснодаре и по краю.</p>
       </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="bg-[#1E293B] rounded-2xl overflow-hidden border border-slate-800 flex flex-col">
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="glass-card rounded-2xl overflow-hidden flex flex-col hover:border-amber-500/40 transition">
           <img src="https://avatars.mds.yandex.net/get-altay/10766931/2a000001925fff0f65f7102c97441ba44b82/XXXL" alt="Навесы и фермы металлические" class="w-full h-44 object-cover" />
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div>
-              <h3 class="text-lg font-bold mb-1.5">Навесы и фермы</h3>
-              <p class="text-sm text-[#94A3B8]">Навесы для авто (арочные, односкатные, двускатные), изготовление ферм под ключ.</p>
+              <h3 class="text-base font-bold text-white mb-1.5">Навесы и фермы</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">Арочные, односкатные и двускатные навесы для авто, зоны отдыха и готовые фермы.</p>
             </div>
-            <div class="text-[#F59E0B] font-bold text-sm">фермы от 1 200 ₽ / м</div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+              <span class="text-[#F59E0B] font-bold text-sm">от 1 200 ₽ / м</span>
+              <a href="#calculator" onclick="switchCalcTab('naves')" class="text-xs text-zinc-300 hover:text-white inline-flex items-center gap-1">
+                <span>Расчёт</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[#F59E0B]"></i>
+              </a>
+            </div>
           </div>
         </div>
 
-        <div class="bg-[#1E293B] rounded-2xl overflow-hidden border border-slate-800 flex flex-col">
+        <div class="glass-card rounded-2xl overflow-hidden flex flex-col hover:border-amber-500/40 transition">
           <img src="https://avatars.mds.yandex.net/get-altay/11048854/2a0000018ab1b103e90a123abf0ce1ee017e/XXXL" alt="Заборы под ключ" class="w-full h-44 object-cover" />
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div>
-              <h3 class="text-lg font-bold mb-1.5">Заборы под ключ</h3>
-              <p class="text-sm text-[#94A3B8]">Профлист, евроштакетник, жалюзи, сварные заборы из профтрубы с бетонированием.</p>
+              <h3 class="text-base font-bold text-white mb-1.5">Заборы под ключ</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">Профлист, евроштакетник, жалюзи и сварные секции с бурением и бетонированием столбов.</p>
             </div>
-            <div class="text-[#F59E0B] font-bold text-sm">от 1 000 ₽ / пог. м</div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+              <span class="text-[#F59E0B] font-bold text-sm">от 1 000 ₽ / м</span>
+              <a href="#calculator" onclick="switchCalcTab('zabor')" class="text-xs text-zinc-300 hover:text-white inline-flex items-center gap-1">
+                <span>Расчёт</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[#F59E0B]"></i>
+              </a>
+            </div>
           </div>
         </div>
 
-        <div class="bg-[#1E293B] rounded-2xl overflow-hidden border border-slate-800 flex flex-col">
+        <div class="glass-card rounded-2xl overflow-hidden flex flex-col hover:border-amber-500/40 transition">
           <img src="https://avatars.mds.yandex.net/get-altay/12813249/2a0000018fb297008b6a81978aa978701c9c/XXXL" alt="Откатные и распашные ворота" class="w-full h-44 object-cover" />
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div>
-              <h3 class="text-lg font-bold mb-1.5">Откатные и распашные ворота</h3>
-              <p class="text-sm text-[#94A3B8]">Ворота и калитки с автоматикой и без. Надёжная фурнитура и закладной швеллер.</p>
+              <h3 class="text-base font-bold text-white mb-1.5">Откатные ворота</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">Ворота и калитки с автоматикой или без. Закладной швеллер и надёжная фурнитура.</p>
             </div>
-            <div class="text-[#F59E0B] font-bold text-sm">от 45 000 ₽</div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+              <span class="text-[#F59E0B] font-bold text-sm">от 45 000 ₽</span>
+              <a href="#calculator" onclick="switchCalcTab('vorota')" class="text-xs text-zinc-300 hover:text-white inline-flex items-center gap-1">
+                <span>Расчёт</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[#F59E0B]"></i>
+              </a>
+            </div>
           </div>
         </div>
 
-        <div class="bg-[#1E293B] rounded-2xl overflow-hidden border border-slate-800 flex flex-col">
+        <div class="glass-card rounded-2xl overflow-hidden flex flex-col hover:border-amber-500/40 transition">
           <img src="https://avatars.mds.yandex.net/get-altay/10829645/2a0000018a3dbb3ef7e23f6f4c5bb875014a/XXXL" alt="Лестницы, козырьки и плазменная резка" class="w-full h-44 object-cover" />
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div>
-              <h3 class="text-lg font-bold mb-1.5">Лестницы, козырьки и ЧПУ</h3>
-              <p class="text-sm text-[#94A3B8]">Наружные лестницы, козырьки, перила, плазменная резка ЧПУ, ангары и мангалы.</p>
+              <h3 class="text-base font-bold text-white mb-1.5">Лестницы и ЧПУ</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">Наружные лестницы, козырьки, перила, плазменная резка ЧПУ, ангары и мангалы.</p>
             </div>
-            <div class="text-[#F59E0B] font-bold text-sm">резка ЧПУ от 50 ₽ / м</div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+              <span class="text-[#F59E0B] font-bold text-sm">ЧПУ от 50 ₽ / м</span>
+              <a href="#measure" class="text-xs text-zinc-300 hover:text-white inline-flex items-center gap-1">
+                <span>Замер</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[#F59E0B]"></i>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -158,18 +256,19 @@
   </section>
 
   <!-- Интерактивный калькулятор (3 вкладки) -->
-  <section id="calculator" class="py-16 border-b border-slate-800 bg-[#0B1120]">
+  <section id="calculator" class="py-16 sm:py-20 border-b border-white/10 bg-[#0E1117]">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-10">
-        <h2 class="text-2xl sm:text-3xl font-bold mb-3">Онлайн-калькулятор стоимости</h2>
-        <p class="text-[#94A3B8]">Выберите тип конструкции и параметры — получите ориентировочную смету и отправьте её в WhatsApp.</p>
+        <div class="text-xs uppercase tracking-widest text-[#F59E0B] font-semibold mb-2">Инженерный расчёт</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Онлайн-калькулятор стоимости</h2>
+        <p class="text-zinc-400 text-sm sm:text-base">Укажите размеры и материалы — получите ориентировочную смету и отправьте её в WhatsApp в 1 клик.</p>
       </div>
 
-      <div class="bg-[#1E293B] rounded-2xl border border-slate-700 p-5 sm:p-8">
-        <div class="grid grid-cols-3 gap-2 sm:gap-4 mb-8 bg-[#0F172A] p-1.5 rounded-xl">
-          <button type="button" onclick="switchCalcTab('naves')" id="tab-naves" class="calc-tab py-2.5 px-3 rounded-lg text-sm font-bold bg-[#F59E0B] text-[#0F172A] transition">Навес</button>
-          <button type="button" onclick="switchCalcTab('zabor')" id="tab-zabor" class="calc-tab py-2.5 px-3 rounded-lg text-sm font-bold text-[#94A3B8] hover:text-white transition">Забор</button>
-          <button type="button" onclick="switchCalcTab('vorota')" id="tab-vorota" class="calc-tab py-2.5 px-3 rounded-lg text-sm font-bold text-[#94A3B8] hover:text-white transition">Ворота</button>
+      <div class="glass-card rounded-2xl p-5 sm:p-8 shadow-2xl">
+        <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-8 bg-[#0B0D10] p-1.5 rounded-xl border border-white/10">
+          <button type="button" onclick="switchCalcTab('naves')" id="tab-naves" class="calc-tab py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold bg-[#F59E0B] text-[#0B0D10] transition">Навес</button>
+          <button type="button" onclick="switchCalcTab('zabor')" id="tab-zabor" class="calc-tab py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold text-zinc-400 hover:text-white transition">Забор</button>
+          <button type="button" onclick="switchCalcTab('vorota')" id="tab-vorota" class="calc-tab py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold text-zinc-400 hover:text-white transition">Ворота</button>
         </div>
 
         <div class="grid md:grid-cols-12 gap-8 items-start">
@@ -178,26 +277,26 @@
             <div id="panel-naves" class="calc-panel space-y-4">
               <div class="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs text-[#94A3B8] mb-1.5">Длина навеса (м)</label>
-                  <input type="number" id="naves-len" value="6" min="2" max="20" oninput="calcPrice()" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-slate-700 text-white text-base sm:text-sm" />
+                  <label class="block text-xs text-zinc-400 mb-1.5">Длина навеса (м)</label>
+                  <input type="number" id="naves-len" value="6" min="2" max="20" oninput="calcPrice()" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0D10] border border-white/15 text-white text-base sm:text-sm focus:border-[#F59E0B] focus:outline-none" />
                 </div>
                 <div>
-                  <label class="block text-xs text-[#94A3B8] mb-1.5">Ширина навеса (м)</label>
-                  <input type="number" id="naves-wid" value="4" min="2" max="15" oninput="calcPrice()" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-slate-700 text-white text-base sm:text-sm" />
+                  <label class="block text-xs text-zinc-400 mb-1.5">Ширина навеса (м)</label>
+                  <input type="number" id="naves-wid" value="4" min="2" max="15" oninput="calcPrice()" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0D10] border border-white/15 text-white text-base sm:text-sm focus:border-[#F59E0B] focus:outline-none" />
                 </div>
               </div>
               <div>
-                <label class="block text-xs text-[#94A3B8] mb-1.5">Тип кровли</label>
-                <select id="naves-roof" onchange="calcPrice()" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-slate-700 text-white text-base sm:text-sm">
+                <label class="block text-xs text-zinc-400 mb-1.5">Тип кровли</label>
+                <select id="naves-roof" onchange="calcPrice()" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0D10] border border-white/15 text-white text-base sm:text-sm focus:border-[#F59E0B] focus:outline-none">
                   <option value="4200">Сотовый поликарбонат (8–10 мм)</option>
                   <option value="4800">Профнастил</option>
                   <option value="5400">Металлочерепица</option>
                 </select>
               </div>
               <div>
-                <label class="block text-xs text-[#94A3B8] mb-1.5">Усиление ферм и покраска</label>
-                <select id="naves-paint" onchange="calcPrice()" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-slate-700 text-white text-base sm:text-sm">
-                  <option value="0">Стандартные фермы + грунт-эмаль</option>
+                <label class="block text-xs text-zinc-400 mb-1.5">Усиление ферм и покраска</label>
+                <select id="naves-paint" onchange="calcPrice()" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0D10] border border-white/15 text-white text-base sm:text-sm focus:border-[#F59E0B] focus:outline-none">
+                  <option value="0">Стандартные фермы + грунт-эмаль 3 в 1</option>
                   <option value="12000">Усиленные фермы + 2 слоя эмали</option>
                 </select>
               </div>
@@ -207,12 +306,12 @@
             <div id="panel-zabor" class="calc-panel hidden space-y-4">
               <div class="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs text-[#94A3B8] mb-1.5">Длина забора (пог. м)</label>
-                  <input type="number" id="zabor-len" value="25" min="5" max="200" oninput="calcPrice()" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-slate-700 text-white text-base sm:text-sm" />
+                  <label class="block text-xs text-zinc-400 mb-1.5">Длина забора (пог. м)</label>
+                  <input type="number" id="zabor-len" value="25" min="5" max="200" oninput="calcPrice()" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0D10] border border-white/15 text-white text-base sm:text-sm focus:border-[#F59E0B] focus:outline-none" />
                 </div>
                 <div>
-                  <label class="block text-xs text-[#94A3B8] mb-1.5">Высота (м)</label>
-                  <select id="zabor-height" onchange="calcPrice()" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-slate-700 text-white text-base sm:text-sm">
+                  <label class="block text-xs text-zinc-400 mb-1.5">Высота (м)</label>
+                  <select id="zabor-height" onchange="calcPrice()" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0D10] border border-white/15 text-white text-base sm:text-sm focus:border-[#F59E0B] focus:outline-none">
                     <option value="1">1.8 м</option>
                     <option value="1.12">2.0 м</option>
                     <option value="1.25">2.2 м</option>
@@ -220,16 +319,16 @@
                 </div>
               </div>
               <div>
-                <label class="block text-xs text-[#94A3B8] mb-1.5">Материал заполнения</label>
-                <select id="zabor-mat" onchange="calcPrice()" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-slate-700 text-white text-base sm:text-sm">
+                <label class="block text-xs text-zinc-400 mb-1.5">Материал заполнения</label>
+                <select id="zabor-mat" onchange="calcPrice()" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0D10] border border-white/15 text-white text-base sm:text-sm focus:border-[#F59E0B] focus:outline-none">
                   <option value="2900">Профлист</option>
                   <option value="3600">Евроштакетник</option>
                   <option value="5200">Забор-жалюзи</option>
                 </select>
               </div>
               <div>
-                <label class="block text-xs text-[#94A3B8] mb-1.5">Калитка</label>
-                <select id="zabor-gate" onchange="calcPrice()" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-slate-700 text-white text-base sm:text-sm">
+                <label class="block text-xs text-zinc-400 mb-1.5">Калитка</label>
+                <select id="zabor-gate" onchange="calcPrice()" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0D10] border border-white/15 text-white text-base sm:text-sm focus:border-[#F59E0B] focus:outline-none">
                   <option value="0">Без калитки</option>
                   <option value="14000">Добавить калитку с замком (+14 000 ₽)</option>
                 </select>
@@ -239,19 +338,19 @@
             <!-- Ворота -->
             <div id="panel-vorota" class="calc-panel hidden space-y-4">
               <div>
-                <label class="block text-xs text-[#94A3B8] mb-1.5">Ширина проёма (м)</label>
-                <input type="number" id="vorota-wid" value="4" min="3" max="8" step="0.5" oninput="calcPrice()" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-slate-700 text-white text-base sm:text-sm" />
+                <label class="block text-xs text-zinc-400 mb-1.5">Ширина проёма (м)</label>
+                <input type="number" id="vorota-wid" value="4" min="3" max="8" step="0.5" oninput="calcPrice()" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0D10] border border-white/15 text-white text-base sm:text-sm focus:border-[#F59E0B] focus:outline-none" />
               </div>
               <div>
-                <label class="block text-xs text-[#94A3B8] mb-1.5">Тип ворот</label>
-                <select id="vorota-type" onchange="calcPrice()" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-slate-700 text-white text-base sm:text-sm">
+                <label class="block text-xs text-zinc-400 mb-1.5">Тип ворот</label>
+                <select id="vorota-type" onchange="calcPrice()" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0D10] border border-white/15 text-white text-base sm:text-sm focus:border-[#F59E0B] focus:outline-none">
                   <option value="45000">Откатные ворота</option>
                   <option value="32000">Распашные ворота</option>
                 </select>
               </div>
               <div>
-                <label class="block text-xs text-[#94A3B8] mb-1.5">Автоматика с пультами</label>
-                <select id="vorota-auto" onchange="calcPrice()" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-slate-700 text-white text-base sm:text-sm">
+                <label class="block text-xs text-zinc-400 mb-1.5">Автоматика с пультами</label>
+                <select id="vorota-auto" onchange="calcPrice()" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0D10] border border-white/15 text-white text-base sm:text-sm focus:border-[#F59E0B] focus:outline-none">
                   <option value="0">Без автоматики (ручное открывание)</option>
                   <option value="24000">С автоматикой и 2 пультами (+24 000 ₽)</option>
                 </select>
@@ -260,15 +359,24 @@
           </div>
 
           <!-- Итоговая смета -->
-          <div class="md:col-span-5 bg-[#0F172A] rounded-xl p-6 border border-slate-700 space-y-4">
-            <div class="text-xs uppercase tracking-wider text-[#94A3B8]">Ориентировочная смета</div>
+          <div class="md:col-span-5 bg-[#0B0D10] rounded-xl p-6 border border-amber-500/25 space-y-4">
+            <div class="flex items-center justify-between text-xs uppercase tracking-wider text-zinc-400">
+              <span>Ориентировочная смета</span>
+              <span class="text-[#F59E0B] font-semibold">Под ключ</span>
+            </div>
             <div id="calc-total" class="font-display text-3xl sm:text-4xl font-extrabold text-[#F59E0B]">100 800 ₽</div>
-            <p id="calc-summary" class="text-sm text-[#94A3B8]">Навес 6×4 м (24 м²), монтаж включён.</p>
-            <a id="calc-wa-btn" href="https://wa.me/79034534614" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-[#F59E0B] hover:bg-amber-400 text-[#0F172A] font-bold text-sm flex items-center justify-center gap-2 transition text-center">
-              <i data-lucide="message-circle" class="w-5 h-5"></i>
-              Зафиксировать расчёт в WhatsApp
-            </a>
-            <p class="text-[11px] text-slate-500">Расчёт предварительный и не является публичной офертой (ст. 437 ГК РФ).</p>
+            <p id="calc-summary" class="text-sm text-zinc-300">Навес 6×4 м (24 м²), монтаж включён.</p>
+            <div class="pt-2 space-y-2.5">
+              <a id="calc-wa-btn" href="https://wa.me/79034534614" target="_blank" rel="noopener noreferrer" class="btn-amber w-full py-3.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 text-center">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Зафиксировать расчёт в WhatsApp</span>
+              </a>
+              <a href="#measure" class="w-full py-3 px-4 rounded-xl bg-[#161A22] hover:bg-[#1E2430] border border-white/10 text-zinc-200 font-semibold text-xs flex items-center justify-center gap-2 transition">
+                <i data-lucide="ruler" class="w-4 h-4 text-[#F59E0B]"></i>
+                <span>Вызвать замерщика на участок</span>
+              </a>
+            </div>
+            <p class="text-[11px] text-zinc-500 leading-relaxed">Расчёт предварительный и не является публичной офертой (ст. 437 ГК РФ). Точная смета фиксируется после замера.</p>
           </div>
         </div>
       </div>
@@ -276,57 +384,58 @@
   </section>
 
   <!-- Портфолио (свайп-карусель, реальные фото компании) -->
-  <section id="portfolio" class="py-16 border-b border-slate-800">
+  <section id="portfolio" class="py-16 sm:py-20 border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="flex items-end justify-between gap-4 mb-8">
         <div>
-          <h2 class="text-2xl sm:text-3xl font-bold mb-2">Фото из цеха и сданных объектов</h2>
-          <p class="text-[#94A3B8] text-sm sm:text-base">Реальные фотографии работ компании «Сварка Металл Кубань».</p>
+          <div class="text-xs uppercase tracking-widest text-[#F59E0B] font-semibold mb-2">Реализованные объекты</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Фото из цеха и сданных объектов</h2>
+          <p class="text-zinc-400 text-sm sm:text-base">Реальные фотографии работ компании «Сварка Металл Кубань».</p>
         </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="scrollCarousel('portfolio-track', -340)" class="w-10 h-10 rounded-lg bg-[#1E293B] border border-slate-700 flex items-center justify-center hover:border-[#F59E0B] transition" aria-label="Назад">
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="scrollCarousel('portfolio-track', -360)" class="w-11 h-11 rounded-xl bg-[#141820] border border-white/10 flex items-center justify-center hover:border-[#F59E0B] transition" aria-label="Назад">
             <i data-lucide="arrow-left" class="w-5 h-5"></i>
           </button>
-          <button type="button" onclick="scrollCarousel('portfolio-track', 340)" class="w-10 h-10 rounded-lg bg-[#1E293B] border border-slate-700 flex items-center justify-center hover:border-[#F59E0B] transition" aria-label="Вперёд">
+          <button type="button" onclick="scrollCarousel('portfolio-track', 360)" class="w-11 h-11 rounded-xl bg-[#141820] border border-white/10 flex items-center justify-center hover:border-[#F59E0B] transition" aria-label="Вперёд">
             <i data-lucide="arrow-right" class="w-5 h-5"></i>
           </button>
         </div>
       </div>
 
       <div id="portfolio-track" class="flex gap-5 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2">
-        <div class="min-w-[290px] sm:min-w-[360px] snap-start bg-[#1E293B] rounded-2xl overflow-hidden border border-slate-800">
+        <div class="min-w-[290px] sm:min-w-[360px] snap-start glass-card rounded-2xl overflow-hidden">
           <img src="https://avatars.mds.yandex.net/get-altay/10147638/2a0000018a3dd96662493ffd76ce7f0a19ec/XXXL" alt="Объект компании 1" class="w-full h-52 object-cover" />
           <div class="p-5 space-y-1.5">
             <div class="text-xs text-[#F59E0B] font-semibold">Краснодар</div>
-            <h3 class="font-bold text-base">Металлоконструкции и фермы</h3>
-            <p class="text-sm text-[#94A3B8]">Цеховая сборка, грунт-эмаль, монтаж в срок по договору.</p>
+            <h3 class="font-bold text-base text-white">Металлоконструкции и фермы</h3>
+            <p class="text-sm text-zinc-400">Цеховая сборка, грунт-эмаль, монтаж в срок по договору.</p>
           </div>
         </div>
 
-        <div class="min-w-[290px] sm:min-w-[360px] snap-start bg-[#1E293B] rounded-2xl overflow-hidden border border-slate-800">
+        <div class="min-w-[290px] sm:min-w-[360px] snap-start glass-card rounded-2xl overflow-hidden">
           <img src="https://avatars.mds.yandex.net/get-altay/10869107/2a0000018a3dc16dc4a6a0dfde4264cabb30/XXXL" alt="Объект компании 2" class="w-full h-52 object-cover" />
           <div class="p-5 space-y-1.5">
             <div class="text-xs text-[#F59E0B] font-semibold">Краснодарский край</div>
-            <h3 class="font-bold text-base">Навесы и ангары под ключ</h3>
-            <p class="text-sm text-[#94A3B8]">Профильная труба от 2–3 мм, расчёт снеговой и ветровой нагрузки.</p>
+            <h3 class="font-bold text-base text-white">Навесы и ангары под ключ</h3>
+            <p class="text-sm text-zinc-400">Профильная труба от 2–3 мм, расчёт снеговой и ветровой нагрузки.</p>
           </div>
         </div>
 
-        <div class="min-w-[290px] sm:min-w-[360px] snap-start bg-[#1E293B] rounded-2xl overflow-hidden border border-slate-800">
+        <div class="min-w-[290px] sm:min-w-[360px] snap-start glass-card rounded-2xl overflow-hidden">
           <img src="https://avatars.mds.yandex.net/get-altay/14907426/2a00000199967c7de01f84f5bf48d7cd9d51/XXXL" alt="Объект компании 3" class="w-full h-52 object-cover" />
           <div class="p-5 space-y-1.5">
             <div class="text-xs text-[#F59E0B] font-semibold">Краснодар</div>
-            <h3 class="font-bold text-base">Заборы, ворота и лестницы</h3>
-            <p class="text-sm text-[#94A3B8]">Точная подгонка, бетонирование опор, чистовая уборка после монтажа.</p>
+            <h3 class="font-bold text-base text-white">Заборы, ворота и лестницы</h3>
+            <p class="text-sm text-zinc-400">Точная подгонка, бетонирование опор, чистовая уборка после монтажа.</p>
           </div>
         </div>
 
-        <div class="min-w-[290px] sm:min-w-[360px] snap-start bg-[#1E293B] rounded-2xl overflow-hidden border border-slate-800">
+        <div class="min-w-[290px] sm:min-w-[360px] snap-start glass-card rounded-2xl overflow-hidden">
           <img src="https://avatars.mds.yandex.net/get-altay/11471993/2a0000019007c1ef77bd3018ab97090ff229/XXXL" alt="Объект компании 4" class="w-full h-52 object-cover" />
           <div class="p-5 space-y-1.5">
             <div class="text-xs text-[#F59E0B] font-semibold">Цех на Кореновской, 8</div>
-            <h3 class="font-bold text-base">Сварка и плазменная резка ЧПУ</h3>
-            <p class="text-sm text-[#94A3B8]">Закладные детали, хомуты, козырьки и изделия по чертежам заказчика.</p>
+            <h3 class="font-bold text-base text-white">Сварка и плазменная резка ЧПУ</h3>
+            <p class="text-sm text-zinc-400">Закладные детали, хомуты, козырьки и изделия по чертежам заказчика.</p>
           </div>
         </div>
       </div>
@@ -334,76 +443,91 @@
   </section>
 
   <!-- Инженерное качество -->
-  <section class="py-16 border-b border-slate-800 bg-[#0B1120]">
+  <section id="engineering" class="py-16 sm:py-20 border-b border-white/10 bg-[#0E1117]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <h2 class="text-2xl sm:text-3xl font-bold mb-8">Почему наши конструкции не сложит снегом и не поведёт</h2>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="p-6 rounded-2xl bg-[#1E293B] border border-slate-800 space-y-3">
-          <i data-lucide="layers" class="w-7 h-7 text-[#F59E0B]"></i>
-          <h3 class="font-bold text-base">Толщина металла от 2–3 мм</h3>
-          <p class="text-sm text-[#94A3B8]">Не экономим на «фольге» 1.5 мм — стойки и фермы держат ветровую и снеговую нагрузку.</p>
+      <div class="max-w-2xl mb-10">
+        <div class="text-xs uppercase tracking-widest text-[#F59E0B] font-semibold mb-2">Инженерный контроль</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Почему наши конструкции не сложит снегом и не поведёт</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="glass-card p-6 rounded-2xl space-y-3">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center">
+            <i data-lucide="layers" class="w-5 h-5 text-[#F59E0B]"></i>
+          </div>
+          <h3 class="font-bold text-base text-white">Толщина металла от 2–3 мм</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Не экономим на «фольге» 1.5 мм — стойки и фермы держат ветровую и снеговую нагрузку.</p>
         </div>
-        <div class="p-6 rounded-2xl bg-[#1E293B] border border-slate-800 space-y-3">
-          <i data-lucide="paintbrush" class="w-7 h-7 text-[#F59E0B]"></i>
-          <h3 class="font-bold text-base">Зачистка и грунт-эмаль</h3>
-          <p class="text-sm text-[#94A3B8]">Все сварные швы зачищаем и покрываем антикоррозийной грунт-эмалью 3 в 1.</p>
+        <div class="glass-card p-6 rounded-2xl space-y-3">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center">
+            <i data-lucide="paintbrush" class="w-5 h-5 text-[#F59E0B]"></i>
+          </div>
+          <h3 class="font-bold text-base text-white">Зачистка и грунт-эмаль</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Все сварные швы зачищаем в цеху и покрываем антикоррозийной грунт-эмалью 3 в 1.</p>
         </div>
-        <div class="p-6 rounded-2xl bg-[#1E293B] border border-slate-800 space-y-3">
-          <i data-lucide="anchor" class="w-7 h-7 text-[#F59E0B]"></i>
-          <h3 class="font-bold text-base">Бетонирование столбов</h3>
-          <p class="text-sm text-[#94A3B8]">Бурим и бетонируем опорные столбы ниже уровня промерзания — ворота и забор не перекосит.</p>
+        <div class="glass-card p-6 rounded-2xl space-y-3">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center">
+            <i data-lucide="anchor" class="w-5 h-5 text-[#F59E0B]"></i>
+          </div>
+          <h3 class="font-bold text-base text-white">Бетонирование столбов</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Бурим и бетонируем опорные столбы ниже уровня промерзания — ворота и забор не перекосит.</p>
         </div>
-        <div class="p-6 rounded-2xl bg-[#1E293B] border border-slate-800 space-y-3">
-          <i data-lucide="file-check-2" class="w-7 h-7 text-[#F59E0B]"></i>
-          <h3 class="font-bold text-base">Гарантия по договору</h3>
-          <p class="text-sm text-[#94A3B8]">Фиксируем смету, сроки и гарантийные обязательства в официальном договоре.</p>
+        <div class="glass-card p-6 rounded-2xl space-y-3">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center">
+            <i data-lucide="file-check-2" class="w-5 h-5 text-[#F59E0B]"></i>
+          </div>
+          <h3 class="font-bold text-base text-white">Гарантия по договору</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Фиксируем смету, сроки и гарантийные обязательства в официальном договоре.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Этапы работы -->
-  <section id="stages" class="py-16 border-b border-slate-800">
+  <section id="stages" class="py-16 sm:py-20 border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <h2 class="text-2xl sm:text-3xl font-bold mb-8">Этапы работы</h2>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="p-6 rounded-2xl bg-[#1E293B] border border-slate-800">
+      <div class="max-w-2xl mb-10">
+        <div class="text-xs uppercase tracking-widest text-[#F59E0B] font-semibold mb-2">Прозрачный процесс</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">4 этапа до готового объекта</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="glass-card p-6 rounded-2xl">
           <div class="font-display text-2xl font-bold text-[#F59E0B] mb-2">01</div>
-          <h3 class="font-bold mb-1">Бесплатный замер</h3>
-          <p class="text-sm text-[#94A3B8]">Мастер приезжает с образцами металла и поликарбоната, снимает точные размеры.</p>
+          <h3 class="font-bold text-white mb-1.5">Бесплатный замер</h3>
+          <p class="text-sm text-zinc-400">Мастер приезжает с образцами металла и поликарбоната, снимает точные размеры.</p>
         </div>
-        <div class="p-6 rounded-2xl bg-[#1E293B] border border-slate-800">
+        <div class="glass-card p-6 rounded-2xl">
           <div class="font-display text-2xl font-bold text-[#F59E0B] mb-2">02</div>
-          <h3 class="font-bold mb-1">Договор и смета</h3>
-          <p class="text-sm text-[#94A3B8]">Фиксируем итоговую цену без скрытых доплат на месте монтажа.</p>
+          <h3 class="font-bold text-white mb-1.5">Договор и смета</h3>
+          <p class="text-sm text-zinc-400">Фиксируем итоговую цену без скрытых доплат на месте монтажа.</p>
         </div>
-        <div class="p-6 rounded-2xl bg-[#1E293B] border border-slate-800">
+        <div class="glass-card p-6 rounded-2xl">
           <div class="font-display text-2xl font-bold text-[#F59E0B] mb-2">03</div>
-          <h3 class="font-bold mb-1">Изготовление в цеху</h3>
-          <p class="text-sm text-[#94A3B8]">Варим и красим фермы и каркас в цеху на ул. Кореновской, 8 от 5 дней.</p>
+          <h3 class="font-bold text-white mb-1.5">Изготовление в цеху</h3>
+          <p class="text-sm text-zinc-400">Варим и красим фермы и каркас в цеху на ул. Кореновской, 8 от 5 дней.</p>
         </div>
-        <div class="p-6 rounded-2xl bg-[#1E293B] border border-slate-800">
+        <div class="glass-card p-6 rounded-2xl">
           <div class="font-display text-2xl font-bold text-[#F59E0B] mb-2">04</div>
-          <h3 class="font-bold mb-1">Монтаж за 1 день</h3>
-          <p class="text-sm text-[#94A3B8]">Привозим готовые секции, устанавливаем, убираем за собой мусор и сдаём объект.</p>
+          <h3 class="font-bold text-white mb-1.5">Монтаж за 1 день</h3>
+          <p class="text-sm text-zinc-400">Привозим готовые секции, устанавливаем, убираем за собой мусор и сдаём объект.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Форма вызова замерщика (152-ФЗ) -->
-  <section id="measure" class="py-16 border-b border-slate-800 bg-[#0B1120]">
+  <section id="measure" class="py-16 sm:py-20 border-b border-white/10 bg-[#0E1117]">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
-      <div class="bg-[#1E293B] rounded-2xl border border-slate-700 p-6 sm:p-10">
-        <h2 class="text-2xl sm:text-3xl font-bold mb-2">Бесплатный выезд замерщика</h2>
-        <p class="text-[#94A3B8] text-sm sm:text-base mb-6">Привезём образцы металла и поликарбоната, сделаем точный расчёт на месте.</p>
+      <div class="glass-card rounded-2xl p-6 sm:p-10 shadow-2xl">
+        <div class="text-xs uppercase tracking-widest text-[#F59E0B] font-semibold mb-2">Выезд инженера</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Бесплатный выезд замерщика</h2>
+        <p class="text-zinc-400 text-sm sm:text-base mb-6">Привезём образцы металла и поликарбоната, сделаем точный расчёт на месте.</p>
 
         <form id="measure-form" onsubmit="submitLeadForm(event)" class="space-y-4">
           <div class="grid sm:grid-cols-2 gap-4">
-            <input type="text" id="lead-name" required placeholder="Ваше имя" class="w-full px-4 py-3 rounded-xl bg-[#0F172A] border border-slate-700 text-white text-base sm:text-sm" />
-            <input type="tel" id="lead-phone" required placeholder="+7 (___) ___-__-__" class="w-full px-4 py-3 rounded-xl bg-[#0F172A] border border-slate-700 text-white text-base sm:text-sm" />
+            <input type="text" id="lead-name" required placeholder="Ваше имя" class="w-full px-4 py-3.5 rounded-xl bg-[#0B0D10] border border-white/15 text-white text-base sm:text-sm focus:border-[#F59E0B] focus:outline-none" />
+            <input type="tel" id="lead-phone" required placeholder="+7 (___) ___-__-__" class="w-full px-4 py-3.5 rounded-xl bg-[#0B0D10] border border-white/15 text-white text-base sm:text-sm focus:border-[#F59E0B] focus:outline-none" />
           </div>
-          <label class="flex items-start gap-3 text-xs text-[#94A3B8] cursor-pointer">
+          <label class="flex items-start gap-3 text-xs text-zinc-400 cursor-pointer">
             <input type="checkbox" id="lead-consent" onchange="toggleSubmitBtn()" class="mt-0.5 w-4 h-4 accent-[#F59E0B]" />
             <span>
               Я даю согласие на обработку персональных данных в соответствии с
@@ -412,7 +536,7 @@
               <button type="button" onclick="openLegalModal('terms')" class="text-[#F59E0B] underline">Пользовательского соглашения</button>.
             </span>
           </label>
-          <button type="submit" id="lead-submit" disabled class="w-full py-3.5 rounded-xl bg-[#F59E0B] text-[#0F172A] font-bold text-sm sm:text-base disabled:opacity-40 disabled:cursor-not-allowed transition">
+          <button type="submit" id="lead-submit" disabled class="btn-amber w-full py-4 rounded-xl font-bold text-sm sm:text-base disabled:opacity-40 disabled:cursor-not-allowed">
             Вызвать замерщика бесплатно
           </button>
           <div id="lead-status" class="hidden text-sm text-emerald-400 font-semibold"></div>
@@ -422,63 +546,65 @@
   </section>
 
   <!-- Отзывы (реальные с Яндекс Карт) -->
-  <section class="py-16 border-b border-slate-800">
+  <section id="reviews" class="py-16 sm:py-20 border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="flex items-end justify-between gap-4 mb-8">
         <div>
-          <h2 class="text-2xl sm:text-3xl font-bold mb-1">Отзывы клиентов с Яндекс Карт</h2>
-          <p class="text-sm text-[#94A3B8]">Реальные оценки заказчиков компании «Сварка Металл Кубань».</p>
+          <div class="text-xs uppercase tracking-widest text-[#F59E0B] font-semibold mb-2">Репутация</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-1">Отзывы клиентов с Яндекс Карт</h2>
+          <p class="text-sm text-zinc-400">Реальные оценки заказчиков компании «Сварка Металл Кубань».</p>
         </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="scrollCarousel('reviews-track', -320)" class="w-10 h-10 rounded-lg bg-[#1E293B] border border-slate-700 flex items-center justify-center hover:border-[#F59E0B]" aria-label="Назад">
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="scrollCarousel('reviews-track', -340)" class="w-11 h-11 rounded-xl bg-[#141820] border border-white/10 flex items-center justify-center hover:border-[#F59E0B] transition" aria-label="Назад">
             <i data-lucide="arrow-left" class="w-5 h-5"></i>
           </button>
-          <button type="button" onclick="scrollCarousel('reviews-track', 320)" class="w-10 h-10 rounded-lg bg-[#1E293B] border border-slate-700 flex items-center justify-center hover:border-[#F59E0B]" aria-label="Вперёд">
+          <button type="button" onclick="scrollCarousel('reviews-track', 340)" class="w-11 h-11 rounded-xl bg-[#141820] border border-white/10 flex items-center justify-center hover:border-[#F59E0B] transition" aria-label="Вперёд">
             <i data-lucide="arrow-right" class="w-5 h-5"></i>
           </button>
         </div>
       </div>
 
       <div id="reviews-track" class="flex gap-5 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2">
-        <div class="min-w-[280px] sm:min-w-[350px] snap-start bg-[#1E293B] p-6 rounded-2xl border border-slate-800 space-y-3">
+        <div class="min-w-[280px] sm:min-w-[350px] snap-start glass-card p-6 rounded-2xl space-y-3">
           <div class="flex items-center justify-between">
             <div class="text-[#F59E0B] text-sm font-bold">Ушаков Андрей</div>
-            <div class="text-xs text-[#94A3B8]">5.0 ★</div>
+            <div class="text-xs text-zinc-400">5.0 ★</div>
           </div>
-          <p class="text-sm text-[#94A3B8]">«Заказ выполнили в срок, качество супер, доставка по плану. Довольны все. Спасибо за работу. Рекомендую как специалистов».</p>
+          <p class="text-sm text-zinc-300 leading-relaxed">«Заказ выполнили в срок, качество супер, доставка по плану. Довольны все. Спасибо за работу. Рекомендую как специалистов».</p>
         </div>
-        <div class="min-w-[280px] sm:min-w-[350px] snap-start bg-[#1E293B] p-6 rounded-2xl border border-slate-800 space-y-3">
+        <div class="min-w-[280px] sm:min-w-[350px] snap-start glass-card p-6 rounded-2xl space-y-3">
           <div class="flex items-center justify-between">
             <div class="text-[#F59E0B] text-sm font-bold">Илья</div>
-            <div class="text-xs text-[#94A3B8]">5.0 ★</div>
+            <div class="text-xs text-zinc-400">5.0 ★</div>
           </div>
-          <p class="text-sm text-[#94A3B8]">«Хорошая компания с адекватными ценами. Строили склад, остались абсолютно довольны. Все сроки соблюдены, сделали качественно, уезжая весь мусор за собой убрали».</p>
+          <p class="text-sm text-zinc-300 leading-relaxed">«Хорошая компания с адекватными ценами. Строили склад, остались абсолютно довольны. Все сроки соблюдены, сделали качественно, уезжая весь мусор за собой убрали».</p>
         </div>
-        <div class="min-w-[280px] sm:min-w-[350px] snap-start bg-[#1E293B] p-6 rounded-2xl border border-slate-800 space-y-3">
+        <div class="min-w-[280px] sm:min-w-[350px] snap-start glass-card p-6 rounded-2xl space-y-3">
           <div class="flex items-center justify-between">
             <div class="text-[#F59E0B] text-sm font-bold">Евгений</div>
-            <div class="text-xs text-[#94A3B8]">5.0 ★</div>
+            <div class="text-xs text-zinc-400">5.0 ★</div>
           </div>
-          <p class="text-sm text-[#94A3B8]">«Хочу выразить большую благодарность Игорю Ивановичу и его бригаде. Заказывал небольшой ангар под ключ. Работа произведена в срок, качество на высоте!».</p>
+          <p class="text-sm text-zinc-300 leading-relaxed">«Хочу выразить большую благодарность Игорю Ивановичу и его бригаде. Заказывал небольшой ангар под ключ. Работа произведена в срок, качество на высоте!».</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Контакты и карта -->
-  <section id="contacts" class="py-16 border-b border-slate-800">
+  <!-- Контакты и чистая карта Leaflet (без рекламы Яндекса) -->
+  <section id="contacts" class="py-16 sm:py-20 border-b border-white/10 bg-[#0E1117]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-stretch">
-      <div class="lg:col-span-5 bg-[#1E293B] rounded-2xl border border-slate-800 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+      <div class="lg:col-span-5 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
         <div class="space-y-4">
-          <h2 class="text-2xl font-bold">Контакты цеха</h2>
-          <div class="space-y-3 text-sm text-[#94A3B8]">
+          <div class="text-xs uppercase tracking-widest text-[#F59E0B] font-semibold">Производство</div>
+          <h2 class="text-2xl font-bold text-white">Контакты цеха</h2>
+          <div class="space-y-3.5 text-sm text-zinc-300">
             <div class="flex items-start gap-3">
               <i data-lucide="map-pin" class="w-5 h-5 text-[#F59E0B] shrink-0"></i>
               <span>г. Краснодар, ул. Кореновская, 8</span>
             </div>
             <div class="flex items-center gap-3">
               <i data-lucide="phone" class="w-5 h-5 text-[#F59E0B] shrink-0"></i>
-              <a href="tel:+79034534614" class="text-white font-semibold hover:text-[#F59E0B]">+7 (903) 453-46-14</a>
+              <a href="tel:+79034534614" class="text-white font-semibold hover:text-[#F59E0B] transition">+7 (903) 453-46-14</a>
             </div>
             <div class="flex items-start gap-3">
               <i data-lucide="clock" class="w-5 h-5 text-[#F59E0B] shrink-0"></i>
@@ -487,25 +613,25 @@
           </div>
         </div>
         <div class="flex flex-wrap gap-3">
-          <a href="https://wa.me/79034534614" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#F59E0B] text-[#0F172A] font-bold text-sm inline-flex items-center gap-2">
+          <a href="https://wa.me/79034534614" target="_blank" rel="noopener noreferrer" class="btn-amber px-4 py-2.5 rounded-xl font-bold text-sm inline-flex items-center gap-2">
             <i data-lucide="message-circle" class="w-4 h-4"></i>
-            WhatsApp
+            <span>WhatsApp</span>
           </a>
-          <a href="https://yandex.ru/maps/?rtext=~45.096406,38.973714" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#0F172A] border border-slate-700 text-white font-semibold text-sm inline-flex items-center gap-2">
+          <a href="https://yandex.ru/maps/?rtext=~45.096406,38.973714" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#0B0D10] border border-white/15 hover:border-[#F59E0B] text-white font-semibold text-sm inline-flex items-center gap-2 transition">
             <i data-lucide="navigation" class="w-4 h-4 text-[#F59E0B]"></i>
-            Маршрут в Яндекс
+            <span>Маршрут в Навигаторе</span>
           </a>
         </div>
       </div>
 
-      <div class="lg:col-span-7 min-h-[340px] rounded-2xl overflow-hidden border border-slate-800 relative z-10 bg-[#1E293B]">
-        <iframe src="https://yandex.ru/map-widget/v1/?ll=38.973714%2C45.096406&z=16&pt=38.973714,45.096406,pm2orywl" width="100%" height="100%" style="min-height:340px;border:0;" loading="lazy" title="Карта проезда — Сварка Металл Кубань"></iframe>
+      <div class="lg:col-span-7 min-h-[360px] rounded-2xl overflow-hidden border border-white/10 relative z-10 bg-[#0B0D10]">
+        <div id="workshop-map" class="w-full h-full min-h-[360px]"></div>
       </div>
     </div>
   </section>
 
   <!-- Юридический футер -->
-  <footer class="py-10 bg-[#0B1120] text-xs text-[#94A3B8]">
+  <footer class="py-10 bg-[#0B0D10] text-xs text-zinc-400">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>Сварка Металл Кубань • г. Краснодар, ул. Кореновская, 8 • Тел.: +7 (903) 453-46-14</div>
@@ -515,7 +641,7 @@
           <button type="button" onclick="openLegalModal('cookies')" class="hover:text-white underline">Политика Cookie</button>
         </div>
       </div>
-      <div class="pt-3 border-t border-slate-800 text-[11px] text-slate-500">
+      <div class="pt-3 border-t border-white/10 text-[11px] text-zinc-500">
         ХОСТИНГ И БАЗЫ ДАННЫХ — РОССИЙСКАЯ ФЕДЕРАЦИЯ (Ч. 5 СТ. 18 152-ФЗ)
       </div>
     </div>
@@ -523,18 +649,18 @@
 
   <!-- Модалка правовых документов (3 полноценные вкладки, z-[9999] поверх карты) -->
   <div id="legal-modal" class="fixed inset-0 z-[9999] hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
-    <div class="bg-[#1E293B] border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="p-4 border-b border-slate-700 flex items-center justify-between gap-2">
+    <div class="glass-card rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-4 border-b border-white/10 flex items-center justify-between gap-2">
         <div class="flex gap-2 overflow-x-auto scrollbar-none">
-          <button type="button" onclick="switchLegalTab('privacy')" id="ltab-privacy" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-[#F59E0B] text-[#0F172A] whitespace-nowrap">Политика 152-ФЗ</button>
-          <button type="button" onclick="switchLegalTab('terms')" id="ltab-terms" class="px-3.5 py-2 rounded-lg text-xs font-bold text-[#94A3B8] hover:text-white whitespace-nowrap">Соглашение и оферта (ст. 437 ГК РФ)</button>
-          <button type="button" onclick="switchLegalTab('cookies')" id="ltab-cookies" class="px-3.5 py-2 rounded-lg text-xs font-bold text-[#94A3B8] hover:text-white whitespace-nowrap">Политика Cookie</button>
+          <button type="button" onclick="switchLegalTab('privacy')" id="ltab-privacy" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-[#F59E0B] text-[#0B0D10] whitespace-nowrap">Политика 152-ФЗ</button>
+          <button type="button" onclick="switchLegalTab('terms')" id="ltab-terms" class="px-3.5 py-2 rounded-lg text-xs font-bold text-zinc-400 hover:text-white whitespace-nowrap">Соглашение и оферта (ст. 437 ГК РФ)</button>
+          <button type="button" onclick="switchLegalTab('cookies')" id="ltab-cookies" class="px-3.5 py-2 rounded-lg text-xs font-bold text-zinc-400 hover:text-white whitespace-nowrap">Политика Cookie</button>
         </div>
-        <button type="button" onclick="closeLegalModal()" class="text-[#94A3B8] hover:text-white p-1 shrink-0" aria-label="Закрыть">
+        <button type="button" onclick="closeLegalModal()" class="text-zinc-400 hover:text-white p-1 shrink-0" aria-label="Закрыть">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <div class="p-6 overflow-y-auto text-sm text-[#94A3B8] space-y-4 leading-relaxed">
+      <div class="p-6 overflow-y-auto text-sm text-zinc-300 space-y-4 leading-relaxed">
         <div id="lpanel-privacy" class="space-y-3">
           <h3 class="text-white font-bold text-base">Политика обработки персональных данных (152-ФЗ)</h3>
           <p><strong class="text-white">1. Оператор персональных данных:</strong> компания «Сварка Металл Кубань», адрес производства и приёма заказов: г. Краснодар, ул. Кореновская, 8, контактный телефон: +7 (903) 453-46-14.</p>
@@ -551,7 +677,7 @@
         </div>
         <div id="lpanel-cookies" class="hidden space-y-3">
           <h3 class="text-white font-bold text-base">Политика использования файлов Cookie</h3>
-          <p><strong class="text-white">1. Технические Cookie:</strong> необходимы для корректной работы интерфейса сайта, сохранения выбранных параметров онлайн-калькулятора и запоминания статуса закрытия уведомления о Cookie (`localStorage`).</p>
+          <p><strong class="text-white">1. Технические Cookie:</strong> необходимы для корректной работы интерфейса сайта, сохранения выбранных параметров онлайн-калькулятора и запоминания статуса закрытия уведомления о Cookie (<code class="text-amber-400">localStorage</code>).</p>
           <p><strong class="text-white">2. Аналитические Cookie:</strong> могут использоваться для обезличенного анализа посещаемости и улучшения удобства разделов сайта. Сайт не передаёт cookie-идентификаторы рекламным сетям, запрещённым на территории РФ.</p>
           <p><strong class="text-white">3. Управление и отключение:</strong> вы можете в любой момент ограничить или отключить сохранение файлов Cookie в настройках безопасности вашего браузера (Chrome, Safari, Яндекс Браузер, Firefox).</p>
         </div>
@@ -560,9 +686,9 @@
   </div>
 
   <!-- Cookie-баннер -->
-  <div id="cookie-banner" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:max-w-md z-40 hidden bg-[#1E293B] border border-slate-700 rounded-2xl p-4 shadow-2xl flex items-center justify-between gap-4">
-    <p class="text-xs text-[#94A3B8]">Мы используем файлы cookie для корректной работы сайта.</p>
-    <button type="button" onclick="acceptCookies()" class="px-3.5 py-2 rounded-lg bg-[#F59E0B] text-[#0F172A] font-bold text-xs whitespace-nowrap">Принять и продолжить</button>
+  <div id="cookie-banner" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:max-w-md z-40 hidden glass-card rounded-2xl p-4 shadow-2xl flex items-center justify-between gap-4">
+    <p class="text-xs text-zinc-300">Мы используем файлы cookie для корректной работы сайта.</p>
+    <button type="button" onclick="acceptCookies()" class="btn-amber px-3.5 py-2 rounded-lg font-bold text-xs whitespace-nowrap">Принять и продолжить</button>
   </div>
 
   <script>
@@ -574,12 +700,12 @@
       document.querySelectorAll('.calc-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById('panel-' + tab).classList.remove('hidden');
       document.querySelectorAll('.calc-tab').forEach(b => {
-        b.classList.remove('bg-[#F59E0B]', 'text-[#0F172A]');
-        b.classList.add('text-[#94A3B8]');
+        b.classList.remove('bg-[#F59E0B]', 'text-[#0B0D10]');
+        b.classList.add('text-zinc-400');
       });
       const btn = document.getElementById('tab-' + tab);
-      btn.classList.add('bg-[#F59E0B]', 'text-[#0F172A]');
-      btn.classList.remove('text-[#94A3B8]');
+      btn.classList.add('bg-[#F59E0B]', 'text-[#0B0D10]');
+      btn.classList.remove('text-zinc-400');
       calcPrice();
     }
 
@@ -647,13 +773,13 @@
       ['privacy', 'terms', 'cookies'].forEach(t => {
         document.getElementById('lpanel-' + t).classList.add('hidden');
         const b = document.getElementById('ltab-' + t);
-        b.classList.remove('bg-[#F59E0B]', 'text-[#0F172A]');
-        b.classList.add('text-[#94A3B8]');
+        b.classList.remove('bg-[#F59E0B]', 'text-[#0B0D10]');
+        b.classList.add('text-zinc-400');
       });
       document.getElementById('lpanel-' + tab).classList.remove('hidden');
       const active = document.getElementById('ltab-' + tab);
-      active.classList.add('bg-[#F59E0B]', 'text-[#0F172A]');
-      active.classList.remove('text-[#94A3B8]');
+      active.classList.add('bg-[#F59E0B]', 'text-[#0B0D10]');
+      active.classList.remove('text-zinc-400');
     }
 
     if (!localStorage.getItem('cookie_consent_accepted')) {
@@ -663,6 +789,30 @@
       localStorage.setItem('cookie_consent_accepted', 'true');
       document.getElementById('cookie-banner').classList.add('hidden');
     }
+
+    // Чистая тёмная карта Leaflet без рекламы Яндекса
+    (function initMap() {
+      if (typeof L === 'undefined') return;
+      const coords = [45.096406, 38.973714];
+      const map = L.map('workshop-map', {
+        center: coords,
+        zoom: 16,
+        attributionControl: false,
+        scrollWheelZoom: false
+      });
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        maxZoom: 19
+      }).addTo(map);
+      const pin = L.divIcon({
+        className: 'custom-pin',
+        html: '<div style="width:20px;height:20px;border-radius:50%;background:#F59E0B;border:3px solid #0B0D10;box-shadow:0 0 0 6px rgba(245,158,11,0.28);"></div>',
+        iconSize: [20, 20],
+        iconAnchor: [10, 10]
+      });
+      L.marker(coords, { icon: pin }).addTo(map)
+        .bindPopup('<div style="font-size:13px;line-height:1.4;"><strong style="color:#F59E0B;">Сварка Металл Кубань</strong><br/>г. Краснодар, ул. Кореновская, 8<br/><span style="color:#9CA3AF;">Пн–Пт 08:00–17:00, Сб 09:00–18:00</span></div>')
+        .openPopup();
+    })();
   </script>
 </body>
 </html>
